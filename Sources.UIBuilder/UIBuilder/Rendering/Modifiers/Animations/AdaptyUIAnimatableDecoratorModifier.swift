@@ -349,6 +349,13 @@ struct AdaptyUIAnimatableDecoratorModifier: ViewModifier {
             content
                 .background {
                     self.backgroundFill(for: background)
+                        // BLOKADA PATCH: restore the includeBackground gate that
+                        // 3.x applied on every branch (3.17.2: lines 269-309 of
+                        // this file). Without it the footer decorator background
+                        // (the only includeBackground=false caller, drawn only
+                        // when content scrolls beneath the footer) is painted
+                        // unconditionally, darkening translucent footers.
+                        .opacity(includeBackground ? 1.0 : 0.0)
                 }
         } else {
             content
